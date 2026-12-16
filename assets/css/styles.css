@@ -896,12 +896,14 @@ button {
 }
 
 .filter:hover {
-  transform: translate(-1px, -1px);
+  --lift-x: -1px;
+  --lift-y: -1px;
   box-shadow: 3px 3px 0 0 var(--ink);
 }
 
 .filter:active {
-  transform: translate(1px, 1px);
+  --lift-x: 1px;
+  --lift-y: 1px;
   box-shadow: 1px 1px 0 0 var(--ink);
 }
 
@@ -941,23 +943,41 @@ button {
 }
 
 .card {
+  --card-shadow: calc(5px + var(--pop, 0) * 7px);
+  --lift-x: 0px;
+  --lift-y: 0px;
   display: flex;
   flex-direction: column;
+  overflow: visible;
   color: inherit;
   text-decoration: none;
-  transform: translate3d(0, var(--card-shift, 0px), 0);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transform:
+    perspective(1200px)
+    translate3d(var(--lift-x), var(--lift-y), calc(var(--pop, 0) * 30px))
+    rotateX(calc(var(--rx-scroll, 0deg) + var(--rx-pointer, 0deg)))
+    rotateY(calc(var(--ry-scroll, 0deg) + var(--ry-pointer, 0deg)))
+    scale(calc(1 + var(--pop, 0) * 0.035));
+  transform-style: preserve-3d;
+  box-shadow: var(--card-shadow) var(--card-shadow) 0 0 var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   will-change: transform;
 }
 
 .card:hover {
-  transform: translate3d(-4px, calc(-4px + var(--card-shift, 0px)), 0);
-  box-shadow: var(--shadow-lg);
+  --lift-x: -4px;
+  --lift-y: -4px;
+  --card-shadow: calc(9px + var(--pop, 0) * 7px);
 }
 
 .card:active {
-  transform: translate3d(-1px, calc(-1px + var(--card-shift, 0px)), 0);
-  box-shadow: var(--shadow);
+  --lift-x: -1px;
+  --lift-y: -1px;
+  --card-shadow: calc(5px + var(--pop, 0) * 7px);
+}
+
+/* The card no longer clips (it preserves 3D), so round the title bar itself */
+.card .window-bar {
+  border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0;
 }
 
 .card .window-bar {
@@ -979,12 +999,16 @@ button {
   line-height: 1;
 }
 
+/* Layered depth inside each card (perspective 1200px): the cover floats forward,
+   the text sits at a middle depth. The inverse scales keep everything aligned at rest. */
 .card-media {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 2px solid var(--ink);
   background: var(--lavender-2);
+  box-shadow: 0 10px 22px -16px rgba(42, 36, 64, 0.55);
+  transform: translateZ(16px) scale(0.9867);
 }
 
 .card-media img {
@@ -1036,6 +1060,7 @@ button {
   flex: 1;
   flex-direction: column;
   padding: 20px 22px 16px;
+  transform: translateZ(10px) scale(0.9917);
 }
 
 .card-top {
@@ -1096,6 +1121,7 @@ button {
   gap: 12px;
   padding: 13px 22px;
   border-top: 2px dashed var(--line-soft);
+  transform: translateZ(4px) scale(0.9967);
 }
 
 .card-cta {
@@ -1356,8 +1382,9 @@ button {
 }
 
 .social-link:hover {
+  --lift-x: -2px;
+  --lift-y: -2px;
   background: var(--lavender-2);
-  transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 0 var(--ink);
 }
 
@@ -2080,6 +2107,29 @@ button {
   color: var(--ink-2);
 }
 
+/* ---------------------------------------------------------------- 3D depth cells
+   Filters, tag chips, skill chips, social tiles and profile/detail rows get a
+   lighter version of the card tilt + pop. Offsets come from app.js. */
+
+.filter,
+.tag,
+.chip,
+.social-link,
+.id-row,
+.side-row {
+  transform:
+    perspective(700px)
+    translate3d(var(--lift-x, 0px), var(--lift-y, 0px), calc(var(--pop, 0) * 12px))
+    rotateX(calc(var(--rx-scroll, 0deg) + var(--rx-pointer, 0deg)))
+    rotateY(calc(var(--ry-scroll, 0deg) + var(--ry-pointer, 0deg)));
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
 /* ---------------------------------------------------------------- Reveal on scroll (JS only) */
 
 .js [data-reveal] {
@@ -2335,8 +2385,18 @@ button {
     --hero-scroll: 0 !important;
   }
 
-  .card {
-    --card-shift: 0px !important;
+  .card,
+  .filter,
+  .tag,
+  .chip,
+  .social-link,
+  .id-row,
+  .side-row {
+    --rx-scroll: 0deg !important;
+    --ry-scroll: 0deg !important;
+    --rx-pointer: 0deg !important;
+    --ry-pointer: 0deg !important;
+    --pop: 0 !important;
     --img-shift: 0px !important;
   }
 }
