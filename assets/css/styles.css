@@ -71,8 +71,16 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background-color: var(--paper);
-  background-image: radial-gradient(rgba(42, 36, 64, 0.08) 1.1px, transparent 1.2px);
-  background-size: 22px 22px;
+  /* Retro pixel grid: faint graph-paper lines with sparse pastel pixel dots */
+  background-image:
+    linear-gradient(rgba(42, 36, 64, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 36, 64, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(106, 95, 214, 0.36) 0 2px, transparent 2.4px),
+    radial-gradient(rgba(201, 82, 123, 0.3) 0 2px, transparent 2.4px),
+    radial-gradient(rgba(47, 138, 112, 0.3) 0 2px, transparent 2.4px),
+    radial-gradient(rgba(201, 104, 60, 0.28) 0 2px, transparent 2.4px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px, 120px 120px, 120px 120px;
+  background-position: 0 0, 0 0, 18px 22px, 80px 54px, 42px 94px, 102px 106px;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
