@@ -1469,7 +1469,8 @@ button {
 
 .prose h2,
 .prose h3,
-.prose h4 {
+.prose h4,
+.prose h5 {
   margin-top: 1.9em;
   color: var(--ink);
   font-weight: 700;
@@ -1487,6 +1488,10 @@ button {
 
 .prose h4 {
   font-size: 1.08rem;
+}
+
+.prose h5 {
+  font-size: 1rem;
 }
 
 .prose h2::before,
@@ -1594,6 +1599,29 @@ button {
   border: 2px solid var(--ink);
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
+}
+
+/* Figures inserted by the CMS editor's image button */
+.prose figure {
+  display: grid;
+  gap: 12px;
+  margin: 1.7em 0;
+}
+
+.prose figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.prose figcaption {
+  max-width: 64ch;
+  margin: 0 auto;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: center;
 }
 
 /* ---------------------------------------------------------------- Project page */

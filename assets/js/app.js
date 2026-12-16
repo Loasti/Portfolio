@@ -54,6 +54,88 @@
     return new URL(safe.replace(/^\/+/, ''), SITE_ROOT).href;
   }
 
+  /* -------------------------------------------------------------- editor HTML sanitiser
+     The CMS editor inserts images as raw HTML blocks such as
+     <figure><img src="/assets/uploads/x.webp" title="…"><figcaption>…</figcaption></figure>.
+     Only an allowlist of harmless tags/attributes is kept; everything is rebuilt
+     through DOM APIs so event handlers, scripts and unsafe URLs never survive. */
+
+  const HTML_TAGS_ALLOWED = new Set([
+    'FIGURE', 'FIGCAPTION', 'IMG', 'A', 'BR', 'HR', 'P', 'STRONG', 'EM', 'B', 'I',
+    'CODE', 'PRE', 'BLOCKQUOTE', 'UL', 'OL', 'LI', 'SPAN', 'SUB', 'SUP',
+  ]);
+  const HTML_TAGS_DROPPED = new Set([
+    'SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'FORM', 'INPUT',
+    'BUTTON', 'TEXTAREA', 'SELECT', 'OPTION', 'LINK', 'META', 'BASE', 'TEMPLATE',
+    'NOSCRIPT', 'VIDEO', 'AUDIO', 'SOURCE', 'CANVAS',
+  ]);
+  const RAW_HTML_BLOCK_START =
+    /^<\/?(?:figure|figcaption|img|div|p|section|picture|a|span|strong|em|b|i|h[1-6]|ul|ol|li|blockquote|pre|table|hr|br)\b/i;
+
+  function sanitizeHtml(raw) {
+    const source = str(raw).trim();
+    if (!source) return '';
+
+    // Parsing inside a <template> is inert: scripts don't run and images don't load.
+    const parsed = document.createElement('template');
+    parsed.innerHTML = source;
+    const output = document.createDocumentFragment();
+
+    const copyAllowed = (from, to) => {
+      Array.from(from.childNodes).forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          to.append(document.createTextNode(node.nodeValue || ''));
+          return;
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        const tag = node.tagName.toUpperCase();
+        if (HTML_TAGS_DROPPED.has(tag)) return;
+        if (!HTML_TAGS_ALLOWED.has(tag)) {
+          copyAllowed(node, to);
+          return;
+        }
+
+        if (tag === 'IMG') {
+          // Resolves "/assets/uploads/…" and relative paths against the site base path.
+          const src = assetUrl(node.getAttribute('src') || '');
+          if (!src) return;
+          const img = document.createElement('img');
+          img.setAttribute('src', src);
+          img.setAttribute('alt', node.getAttribute('alt') || '');
+          const title = node.getAttribute('title');
+          if (title) img.setAttribute('title', title);
+          img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+          to.append(img);
+          return;
+        }
+
+        const clean = document.createElement(tag.toLowerCase());
+        if (tag === 'A') {
+          const href = safeUrl(node.getAttribute('href') || '');
+          if (!href) {
+            copyAllowed(node, to);
+            return;
+          }
+          clean.setAttribute('href', href);
+          if (/^https?:\/\//i.test(href)) {
+            clean.setAttribute('target', '_blank');
+            clean.setAttribute('rel', 'noopener noreferrer');
+          }
+          const title = node.getAttribute('title');
+          if (title) clean.setAttribute('title', title);
+        }
+        copyAllowed(node, clean);
+        to.append(clean);
+      });
+    };
+
+    copyAllowed(parsed.content, output);
+    const holder = document.createElement('div');
+    holder.append(output);
+    return holder.innerHTML;
+  }
+
   /* -------------------------------------------------------------- tiny markdown renderer */
 
   function inlineMd(source) {
@@ -63,7 +145,17 @@
       return `\u0000${tokens.length - 1}\u0000`;
     };
 
-    let text = esc(source);
+    let text = str(source);
+
+    // Inline HTML from the editor: void tags (<img>, <br>, <hr>) and simple paired tags
+    const holdHtml = (match) => {
+      const safe = sanitizeHtml(match);
+      return safe ? hold(safe) : '';
+    };
+    text = text.replace(/<\/?(?:img|br|hr)\b[^>]*>/gi, holdHtml);
+    text = text.replace(/<(a|strong|em|b|i|code|span|sub|sup)\b[^>]*>[\s\S]*?<\/\1>/gi, holdHtml);
+
+    text = esc(text);
 
     // inline code
     text = text.replace(/`([^`]+)`/g, (_, code) => hold(`<code>${code}</code>`));
@@ -127,6 +219,33 @@
         }
         i += 1;
         html += `<pre><code>${esc(code.join('\n'))}</code></pre>`;
+        continue;
+      }
+
+      // raw HTML block from the CMS editor (for example a <figure> image with caption)
+      if (RAW_HTML_BLOCK_START.test(trimmed)) {
+        flushParagraph();
+        let chunk = '';
+        let next = i;
+        if (/^<figure\b/i.test(trimmed)) {
+          while (next < lines.length) {
+            const current = lines[next];
+            chunk += `${chunk ? '\n' : ''}${current}`;
+            next += 1;
+            if (/<\/figure>/i.test(current) || !current.trim()) break;
+          }
+          if (!/<\/figure>/i.test(chunk)) {
+            // Unclosed <figure>: only consume its opening line so the rest still renders.
+            chunk = lines[i];
+            next = i + 1;
+          }
+        } else {
+          chunk = lines[i];
+          next = i + 1;
+        }
+        const safe = sanitizeHtml(chunk);
+        if (safe) html += safe;
+        i = next;
         continue;
       }
 

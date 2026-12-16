@@ -47,7 +47,7 @@ Once signed in you'll see two sections:
   - **Links** — the first link becomes the main button on the project page. Links open in a new tab.
   - **Trailer** — paste a YouTube or Vimeo URL; it's embedded with a privacy-friendly player. Other sites are ignored.
   - **Screenshots** — extra gallery images that visitors can click to zoom. Add a short description (alt text) for each.
-  - **Description** — simple Markdown: `## Headings`, `**bold**`, `*italic*`, lists, `[links](https://…)`, `> quotes`, fenced code blocks and images.
+  - **Description** — simple Markdown: `## Headings`, `**bold**`, `*italic*`, lists, `[links](https://…)`, `> quotes`, fenced code blocks and images. The editor's image button inserts `<figure><img …><figcaption>…</figcaption></figure>` blocks directly into the description — those render inline with a centered caption (paths like `/assets/uploads/…` resolve automatically). You can also write `![alt](assets/uploads/…)`.
   - The order in the list is the order on the site. "Featured" adds a ★ badge.
 - **Site Settings** — everything else in `content/site.json`: your name, role, hero text, ticker phrases, about text, skills, contact email, social links and footer.
   - **Hero image / About image** — the graphic in the retro player window beside the intro and the profile picture beside the About text. Both start empty and show a blank pastel panel; upload an image (and an alt-text description) to fill either frame. Hero images look best around 16:10 (about 1200×750); the About picture is square (about 600×600). Images crop to fit automatically, and clearing the image brings the blank panel back.
