@@ -81,7 +81,9 @@ To preview the admin locally, Sveltia has a local-repository mode, but for this 
 
 ## Publishing
 
-`.github/workflows/static.yml` publishes the whole repository to GitHub Pages on every push to `main`. Keep the repository **public** on the free GitHub plan, and keep **Settings → Pages → Source** set to **GitHub Actions**.
+This repository's GitHub Pages setting deploys **from the `main` branch** (Settings → Pages → Source → Deploy from a branch → `main` / `/ (root)`), so every push to `main` publishes the whole repository automatically — there is no custom workflow to maintain. The empty `.nojekyll` file tells Pages to serve the files as-is without running Jekyll. Keep the repository **public** on the free GitHub plan.
+
+If you ever switch Settings → Pages → Source to **GitHub Actions** instead, you would need to add a Pages deploy workflow back; branch deployment works with no extra setup.
 
 If you rename the repository or add a custom domain, update:
 
@@ -110,7 +112,7 @@ assets/
   uploads/               Images uploaded through the admin panel land here
 ReferenceImages/         Your original reference art (untouched)
 .agents/skills/          Coding-agent notes from the original template (kept)
-.github/workflows/       GitHub Pages deployment
+.nojekyll                Tells GitHub Pages to serve the files without Jekyll
 ```
 
 ## Changing the look
