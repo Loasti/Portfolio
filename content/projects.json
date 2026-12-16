@@ -1,46 +1,42 @@
 {
   "projects": [
     {
-      "slug": "starlight-tactics",
-      "title": "Starlight Tactics",
+      "title": "Smile More",
+      "slug": "smile-more",
       "type": "Game",
       "status": "In development",
-      "date": "2026-06-01",
+      "date": "2026-12-10",
       "featured": true,
-      "tagline": "A tiny turn-based tactics game about very brave, very round creatures.",
+      "tagline": "A needs management game. Take care of your \"Smileys\" and don't let their needs get too low...",
       "cover": "assets/img/cover-starlight-tactics.svg",
       "cover_alt": "Pixel art of two round slime creatures facing each other on a mint checkerboard under a pastel moon and stars.",
       "tags": [
-        "Strategy",
-        "Turn-based",
+        "Resource Management",
+        "Caretaker",
         "p5.js"
       ],
       "links": [
         {
           "label": "Play the prototype",
-          "url": "https://example.com/play/starlight-tactics"
-        },
-        {
-          "label": "Read the dev log",
-          "url": "https://example.com/devlog/starlight-tactics"
+          "url": "https://loasti.github.io/SmileMore/"
         }
       ],
-      "trailer_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      "description": "**Starlight Tactics** is a small turn-based tactics game where you command a party of squishy creatures defending their moonlit garden. Every turn is a tiny puzzle: move, pick a skill, and try to out-think the other team before your energy runs out.\n\nI started it as a weekend sketch and it grew into a full little combat system with stats, traits and a whole lot of playtesting.\n\n## What I worked on\n\n- Turn order and energy systems\n- Creature stats, traits and skill sets\n- A pixel-art UI that fits on one screen\n- Balancing the first twelve encounters\n\n## Try it\n\nThe prototype runs in the browser and takes about ten minutes to play. Feedback is very welcome — especially if you find a combo that breaks everything.",
+      "trailer_url": "",
+      "description": "**Smile More** is a caretaker \"resource management\" game designed to compound tasks to make the game more difficult as you progress. Try to get the highest score you can!\n\nThe current prototype was a daily project.\n\n## Try it\n\nThe prototype runs in the browser on your computer/laptop or phone. Landscape mode is recommended for readability. Feedback is welcome",
       "gallery": [
         {
-          "image": "assets/img/shot-starlight-battle.svg",
-          "alt": "In-game battle screen with two slime creatures, health bars and a dialogue box."
+          "image": "/assets/uploads/image_2026-12-16_161822016.webp",
+          "alt": "Room Art"
         },
         {
-          "image": "assets/img/cover-starlight-tactics.svg",
-          "alt": "Title scene with the two creatures facing off under a pastel moon."
+          "image": "/assets/uploads/qweqweqweqweqweqwe.webp",
+          "alt": "Game screen shot of Duplicated \"Smileys\""
         }
       ]
     },
     {
-      "slug": "pixel-garden",
       "title": "Pixel Garden",
+      "slug": "pixel-garden",
       "type": "Game",
       "status": "Released",
       "date": "2026-03-14",
@@ -69,8 +65,8 @@
       ]
     },
     {
-      "slug": "lo-fi-radio",
       "title": "Lo-Fi Radio",
+      "slug": "lo-fi-radio",
       "type": "Project",
       "status": "Released",
       "date": "2025-11-08",
@@ -103,8 +99,8 @@
       ]
     },
     {
-      "slug": "comet-courier",
       "title": "Comet Courier",
+      "slug": "comet-courier",
       "type": "Game",
       "status": "Prototype",
       "date": "2025-08-22",
