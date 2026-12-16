@@ -208,6 +208,16 @@ collections:
           - name: hero_card_status
             label: Hero card status text
             widget: string
+          - name: hero_image
+            label: Hero image
+            widget: image
+            required: false
+            hint: "Shown beside the intro text inside the retro player window. Landscape 16:10 works best (around 1200×750; cropped to fit). Leave empty for a blank pastel panel."
+          - name: hero_image_alt
+            label: Hero image description (alt text)
+            widget: string
+            required: false
+            hint: "Describe the image for screen readers. Ignored while the hero image is empty."
           - name: ticker
             label: Scrolling ticker
             widget: list
@@ -230,6 +240,16 @@ collections:
           - name: about_body
             label: About section — text
             widget: markdown
+          - name: about_image
+            label: About image (profile picture)
+            widget: image
+            required: false
+            hint: "Shown in your profile card beside the About section. Square works best (around 600×600; cropped to fit). Leave empty for a blank pastel panel."
+          - name: about_image_alt
+            label: About image description (alt text)
+            widget: string
+            required: false
+            hint: "Describe the image for screen readers. Ignored while the about image is empty."
           - name: skills
             label: Skills / toolbox chips
             widget: list

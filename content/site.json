@@ -10,6 +10,8 @@
   "hero_secondary_label": "Get in touch",
   "hero_card_title": "player_one.exe",
   "hero_card_status": "Press start",
+  "hero_image": "",
+  "hero_image_alt": "",
   "ticker": [
     "Game design",
     "Coding",
@@ -23,6 +25,8 @@
   "about_eyebrow": "02 — About",
   "about_heading": "About me",
   "about_body": "I'm a game developer and small artist who wants to follow his dream.\n\nI've always loved making and playing games, so I hope I can bring you the same enjoyment.",
+  "about_image": "",
+  "about_image_alt": "",
   "skills": [
     "Game design",
     "3d Modeling",

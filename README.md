@@ -50,6 +50,7 @@ Once signed in you'll see two sections:
   - **Description** — simple Markdown: `## Headings`, `**bold**`, `*italic*`, lists, `[links](https://…)`, `> quotes`, fenced code blocks and images.
   - The order in the list is the order on the site. "Featured" adds a ★ badge.
 - **Site Settings** — everything else in `content/site.json`: your name, role, hero text, ticker phrases, about text, skills, contact email, social links and footer.
+  - **Hero image / About image** — the graphic in the retro player window beside the intro and the profile picture beside the About text. Both start empty and show a blank pastel panel; upload an image (and an alt-text description) to fill either frame. Hero images look best around 16:10 (about 1200×750); the About picture is square (about 600×600). Images crop to fit automatically, and clearing the image brings the blank panel back.
 
 Click **Save**, and the CMS commits the change to `main`. GitHub Pages redeploys automatically — refresh the live site after about a minute. Uploaded images are converted to WebP, resized to at most 2000px, saved under `assets/uploads/` and referenced automatically. Image uploads are limited to 5 MB each.
 
@@ -118,7 +119,8 @@ ReferenceImages/         Your original reference art (untouched)
 ## Changing the look
 
 - **Colours and fonts:** edit the CSS variables at the top of `assets/css/styles.css` (`--paper`, `--ink`, `--lavender`, `--mint`, `--peach`, `--butter`, `--rose`, `--sky`).
-- **Sample artwork:** the covers in `assets/img/` are SVGs made for the sample projects — replace them with your own uploads via the CMS.
+- **Sample artwork:** the covers and screenshots in `assets/img/` are SVGs made for the sample projects — replace them with your own uploads via the CMS. The hero and About graphics start blank; upload your own under **Site Settings**.
+- **Scroll parallax:** project cards drift gently in alternating directions as they pass the middle of the screen, their cover images slide slightly inside the card frames, and the pastel shapes around the hero drift at different speeds. Offsets are capped at 10px / 8px and the whole effect is skipped automatically for visitors with `prefers-reduced-motion` enabled (and when JavaScript is unavailable). Tune it in `initParallax()` in `assets/js/app.js` and the `--hero-scroll` rules in `assets/css/styles.css`.
 - **Sample content:** everything in `content/*.json` is placeholder text (including the `example.com` links, the `hello@example.com` email and the sample trailer) — swap it for your real work.
 
 ## The sample projects

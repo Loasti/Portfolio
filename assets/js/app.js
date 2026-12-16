@@ -325,6 +325,37 @@
 
   /* -------------------------------------------------------------- site content */
 
+  /**
+   * Fill a CMS-managed image frame. When no image is set (or it fails to load)
+   * the frame shows a blank pastel placeholder panel instead.
+   */
+  function renderSiteImage(container, rawSrc, rawAlt) {
+    if (!container) return;
+
+    const showPlaceholder = () => {
+      const panel = el('div', 'media-placeholder');
+      panel.setAttribute('aria-hidden', 'true');
+      container.textContent = '';
+      container.append(panel);
+      container.setAttribute('aria-hidden', 'true');
+    };
+
+    const src = assetUrl(rawSrc);
+    if (!src) {
+      showPlaceholder();
+      return;
+    }
+
+    container.textContent = '';
+    container.removeAttribute('aria-hidden');
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = str(rawAlt).trim();
+    img.decoding = 'async';
+    img.addEventListener('error', showPlaceholder);
+    container.append(img);
+  }
+
   function applySite(site) {
     const data = site && typeof site === 'object' ? site : {};
     const siteTitle = str(data.site_title).trim() || 'Portfolio';
@@ -365,6 +396,10 @@
       const markdown = str(data.about_body).trim();
       if (markdown) aboutBody.innerHTML = renderMarkdown(markdown);
     }
+
+    // CMS-managed graphics: the hero illustration and the About profile picture
+    renderSiteImage($('#hero-media'), data.hero_image, data.hero_image_alt);
+    renderSiteImage($('#about-avatar'), data.about_image, data.about_image_alt);
 
     // skills
     const skills = normalizeList(data.skills);
@@ -706,6 +741,73 @@
     if (projectsNode) projectsNode.textContent = String(others);
   }
 
+  /* -------------------------------------------------------------- gentle parallax */
+
+  function initParallax(cards) {
+    const heroVisual = $('.hero-visual');
+    const items = Array.from(cards || [])
+      .map((card, index) => ({
+        card,
+        img: $('.card-media img', card),
+        depth: index % 2 === 0 ? -1 : 1,
+      }))
+      .filter((item) => item.card);
+    if (!heroVisual && !items.length) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+
+    const clear = () => {
+      if (heroVisual) heroVisual.style.removeProperty('--hero-scroll');
+      items.forEach(({ card, img }) => {
+        card.style.removeProperty('--card-shift');
+        if (img) img.style.removeProperty('--img-shift');
+      });
+    };
+
+    const update = () => {
+      frame = 0;
+      if (motionQuery.matches) {
+        clear();
+        return;
+      }
+
+      const viewport = window.innerHeight || 1;
+
+      // Hero decorations drift at different rates during the first screen of scroll.
+      if (heroVisual) {
+        const progress = Math.min(1, Math.max(0, window.scrollY / viewport));
+        heroVisual.style.setProperty('--hero-scroll', progress.toFixed(3));
+      }
+
+      // Project cards: alternating columns drift in opposite directions, and
+      // each cover image slides slightly inside its frame (scale(1.1) hides edges).
+      const center = viewport / 2;
+      items.forEach(({ card, img, depth }) => {
+        if (card.hidden) return;
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < -80 || rect.top > viewport + 80) return;
+        // +1 when the card is below the middle of the screen, -1 when above it.
+        const offset = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - center) / (viewport * 0.75)));
+        card.style.setProperty('--card-shift', `${(offset * 10 * depth).toFixed(2)}px`);
+        if (img) img.style.setProperty('--img-shift', `${(-offset * 8).toFixed(2)}px`);
+      });
+    };
+
+    const request = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', request);
+    } else if (typeof motionQuery.addListener === 'function') {
+      motionQuery.addListener(request);
+    }
+    request();
+  }
+
   async function initHome() {
     let siteData;
     let projectsData;
@@ -730,18 +832,20 @@
     if (loading) loading.hidden = true;
 
     const grid = $('#project-grid');
+    const cards = [];
     if (grid) {
       grid.textContent = '';
-      const cards = projects.map((project, index) => {
+      projects.forEach((project, index) => {
         const card = createCard(project);
         card.dataset.reveal = '';
-        card.style.transitionDelay = `${Math.min(index, 5) * 60}ms`;
-        return card;
+        card.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 60}ms`);
+        cards.push(card);
+        grid.append(card);
       });
-      cards.forEach((card) => grid.append(card));
       initFilters(projects);
       observeReveal(cards);
     }
+    initParallax(cards);
   }
 
   /* -------------------------------------------------------------- project page */
