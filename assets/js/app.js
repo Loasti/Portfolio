@@ -749,6 +749,13 @@
   const DEPTH_CELL_SELECTOR = '.filter, .tag, .chip, .social-link, .id-row, .side-row';
   const DEPTH_OFFSCREEN_MARGIN = 200;
 
+  // Extra travel in the middle of the screen while keeping the same limits at
+  // the screen edges: shift = max * (offset + BOOST * sin(pi * offset)).
+  // 0 = uniform speed; 0.3 ≈ 1.9× faster through the centre, up to ~1.6× the
+  // displacement mid-screen, and the same endpoints at the edges.
+  const PARALLAX_MID_BOOST = 0.3;
+  const shapeParallax = (offset) => offset + PARALLAX_MID_BOOST * Math.sin(Math.PI * offset);
+
   /** Untransformed document Y of an element's vertical centre (ignores CSS transforms). */
   function layoutCenterY(node) {
     let top = 0;
@@ -837,8 +844,9 @@
             -1,
             1
           );
-          heroVisual.style.setProperty('--hero-shift', `${(offset * 26).toFixed(2)}px`);
-          heroVisual.style.setProperty('--hero-img-shift', `${(-offset * 6).toFixed(2)}px`);
+          const shaped = shapeParallax(offset);
+          heroVisual.style.setProperty('--hero-shift', `${(shaped * 26).toFixed(2)}px`);
+          heroVisual.style.setProperty('--hero-img-shift', `${(-shaped * 6).toFixed(2)}px`);
         } else {
           heroVisual.style.removeProperty('--hero-shift');
           heroVisual.style.removeProperty('--hero-img-shift');
@@ -856,8 +864,9 @@
           return;
         }
         const offset = clamp((geo.top + geo.height / 2 - center) / (viewport / 2 + geo.height / 2), -1, 1);
-        item.node.style.setProperty('--shift-y', `${(offset * item.max).toFixed(2)}px`);
-        if (item.img) item.img.style.setProperty('--img-shift', `${(-offset * 8).toFixed(2)}px`);
+        const shaped = shapeParallax(offset);
+        item.node.style.setProperty('--shift-y', `${(shaped * item.max).toFixed(2)}px`);
+        if (item.img) item.img.style.setProperty('--img-shift', `${(-shaped * 8).toFixed(2)}px`);
       });
     };
 
