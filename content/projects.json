@@ -71,65 +71,6 @@
           "alt": "Gameplay Screenshot"
         }
       ]
-    },
-    {
-      "title": "Lo-Fi Radio",
-      "slug": "lo-fi-radio",
-      "type": "Project",
-      "status": "Released",
-      "date": "2025-11-08",
-      "featured": false,
-      "tagline": "A pastel music player for focus sessions, built around a few small, calm ideas.",
-      "cover": "assets/img/cover-lo-fi-radio.svg",
-      "cover_alt": "Pixel art of a lavender boombox cassette player with a pink tape window, surrounded by sound bars and music notes on a peach background.",
-      "tags": [
-        "Web app",
-        "Audio",
-        "UI design"
-      ],
-      "links": [
-        {
-          "label": "Open the player",
-          "url": "https://example.com/lofi-radio"
-        },
-        {
-          "label": "View the code",
-          "url": "https://github.com/Loasti"
-        }
-      ],
-      "trailer_url": "",
-      "description": "Lo-Fi Radio is a small browser music player I built for my own work sessions. It plays a handful of looping tracks, keeps a simple queue and stays out of the way.\n\nMy goal was a player that feels like a piece of furniture: warm colours, chunky pixel buttons, and a layout that fits in one window without hiding the controls behind menus.\n\n## Things I learned\n\n- Keeping audio state in sync with the UI\n- Designing a keyboard-friendly player\n- Making a tiny interface feel tactile\n- Shipping something small instead of over-building it",
-      "gallery": [
-        {
-          "image": "assets/img/shot-lofi-player.svg",
-          "alt": "Pastel music player interface mock-up with album art, track details, a progress bar and playback buttons."
-        }
-      ]
-    },
-    {
-      "title": "Comet Courier",
-      "slug": "comet-courier",
-      "type": "Game",
-      "status": "Prototype",
-      "date": "2025-08-22",
-      "featured": false,
-      "tagline": "An arcade delivery run across a very pastel solar system.",
-      "cover": "assets/img/cover-comet-courier.svg",
-      "cover_alt": "Pixel art of a pink ringed planet, a small rocket and a bright comet streaking across a blue and lavender sky.",
-      "tags": [
-        "Arcade",
-        "Prototype",
-        "Game jam"
-      ],
-      "links": [
-        {
-          "label": "Play the game jam build",
-          "url": "https://example.com/play/comet-courier"
-        }
-      ],
-      "trailer_url": "",
-      "description": "Comet Courier was made for a weekend game jam with the theme **\"deliver\"**. You pilot a tiny rocket, catch a comet's tail and steer packages between wonky little planets before the timer runs out.\n\nIt is still a prototype, but it already has the bits I care about: snappy controls, a one-more-run loop and a colour palette that looks like candy.\n\n## Status\n\nI'd love to come back to it and add more planets, a proper scoring mode and maybe a daily challenge. For now it's a compact jam game you can finish in one sitting.",
-      "gallery": []
     }
   ]
 }
