@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Project details, screenshots and links.">
+  <meta name="theme-color" content="#fbf4ea">
+  <title>Project — Loasti</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body id="top" data-page="project">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <noscript>
+    <p class="noscript-banner">This page loads project details with JavaScript. Please enable JavaScript to view it.</p>
+  </noscript>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" width="34" height="34" alt="">
+        <span class="brand-name" data-bind="site_title">Loasti</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="index.html#work">Work</a></li>
+          <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link nav-link--cta" href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project-main">
+    <div class="container">
+      <div class="back-row">
+        <a class="back-link" href="index.html#work"><span class="arrow" aria-hidden="true">←</span> All work</a>
+      </div>
+
+      <p class="loading-note" id="project-loading">Loading project…</p>
+
+      <div class="window state-card" id="load-error" role="alert" hidden>
+        <p class="state-title">⚠ Could not load content</p>
+        <p id="load-error-text">Something went wrong while loading the project.</p>
+        <p>If you opened this file directly from disk, serve it through a local web server instead (for example the VS Code Live Server extension).</p>
+      </div>
+
+      <div class="window state-card" id="project-missing" hidden>
+        <p class="state-title">404 — Project not found</p>
+        <p>That project doesn't exist (or the link has a typo). Head back and pick something else.</p>
+        <a class="btn btn--primary btn--sm" href="index.html#work"><span aria-hidden="true">←</span> Back to all work</a>
+      </div>
+
+      <article id="project-view" hidden>
+        <header class="project-header">
+          <div class="project-meta-pills" id="project-pills"></div>
+          <h1 class="project-title" id="project-title"></h1>
+          <p class="project-tagline" id="project-tagline"></p>
+          <div class="project-actions" id="project-actions"></div>
+        </header>
+
+        <div class="project-layout">
+          <div class="project-main-col">
+            <figure class="cover-frame window" id="cover-frame">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window-title" id="cover-title">cover</span>
+              </div>
+              <div class="cover-media" id="cover-media"></div>
+            </figure>
+
+            <section class="project-section" id="description-block" aria-labelledby="description-title" hidden>
+              <h2 class="project-block-title" id="description-title">About this project</h2>
+              <div class="prose" id="project-description"></div>
+            </section>
+
+            <section class="project-section" id="trailer-block" aria-labelledby="trailer-title" hidden>
+              <h2 class="project-block-title" id="trailer-title">Trailer</h2>
+              <div class="embed window">
+                <div class="window-bar">
+                  <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="window-title">trailer.play</span>
+                </div>
+                <div class="embed-frame" id="trailer-frame"></div>
+              </div>
+            </section>
+
+            <section class="project-section" id="gallery-block" aria-labelledby="gallery-title" hidden>
+              <h2 class="project-block-title" id="gallery-title">Screenshots</h2>
+              <div class="gallery-grid" id="gallery-grid"></div>
+            </section>
+          </div>
+
+          <aside class="sidebar" aria-label="Project details">
+            <div class="side-card window">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window-title">details.txt</span>
+              </div>
+              <div class="side-body">
+                <dl class="side-rows" id="project-details"></dl>
+              </div>
+            </div>
+
+            <div class="side-cta">
+              <p class="side-cta-title">Like this kind of thing?</p>
+              <p>I'm always happy to chat about games, collabs or new ideas.</p>
+              <a class="btn btn--butter btn--sm" href="index.html#contact">Get in touch <span class="btn-icon btn-icon--arrow" aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="next-project" id="next-project" aria-label="Next project" hidden>
+          <a class="next-card window" id="next-link" href="index.html#work">
+            <div class="window-bar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-title">next_level.exe</span>
+            </div>
+            <div class="next-body">
+              <div>
+                <p class="next-kicker">Next project</p>
+                <p class="next-title" id="next-title"></p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text" data-bind="footer_text">© 2026 Loasti. Made with pastel pixels and too much coffee.</p>
+      <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <!-- Lightbox for screenshots -->
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <div class="lightbox-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer">✕</button>
+    </div>
+    <div class="lightbox-stage">
+      <button class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" type="button" aria-label="Previous image">←</button>
+      <img class="lightbox-img" id="lightbox-img" alt="">
+      <button class="lightbox-nav lightbox-nav--next" id="lightbox-next" type="button" aria-label="Next image">→</button>
+    </div>
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </dialog>
+</body>
+</html>

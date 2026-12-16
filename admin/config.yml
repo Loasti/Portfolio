@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.9.0/schema/sveltia-cms.json
+#
+# Sveltia CMS configuration for https://loasti.github.io/Portfolio/admin/
+#
+# Sign-in uses a GitHub fine-grained access token, so there is nothing to
+# deploy or host: no OAuth server, no GitHub App.
+#
+# 1. Open https://loasti.github.io/Portfolio/admin/
+# 2. Click "Sign In Using Access Token" and follow the link to GitHub (the
+#    required permissions are pre-selected: fine-grained token, only the
+#    Loasti/Portfolio repository, Contents: Read and write).
+# 3. Generate the token, copy it, paste it into the prompt.
+#
+# The token is kept in this browser's local storage until you sign out, and it
+# can be revoked at any time from GitHub. Full details are in README.md.
+
+backend:
+  name: github
+  repo: Loasti/Portfolio
+  branch: main
+  # Token sign-in only: no OAuth server is configured (see above).
+  auth_methods: [token]
+
+site_url: https://loasti.github.io/Portfolio
+display_url: https://loasti.github.io/Portfolio
+
+# Uploaded images are committed to the repository under assets/uploads and
+# served from https://loasti.github.io/Portfolio/assets/uploads/.
+# (The site resolves leading slashes against its base path automatically.)
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 5242880 # 5 MB
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  - name: projects
+    label: Projects
+    icon: sports_esports
+    editor:
+      preview: false
+    files:
+      - name: projects
+        label: Projects
+        file: content/projects.json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.title}} — {{fields.type}}"
+            collapsed: true
+            hint: "Drag projects to reorder them on the website. Click a project to edit it, or add a new one below."
+            fields:
+              - name: title
+                label: Title
+                widget: string
+              - name: slug
+                label: URL slug
+                widget: string
+                pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and single hyphens only, e.g. starlight-tactics']
+                hint: "Used in the project address: project.html?slug=your-slug. It must be unique."
+              - name: type
+                label: Type
+                widget: select
+                options:
+                  - { label: Game, value: Game }
+                  - { label: Project, value: Project }
+                default: Game
+                hint: "Games and Projects each get a filter button on the home page."
+              - name: status
+                label: Status
+                widget: select
+                options: [Released, In development, Prototype, Archived]
+                default: In development
+              - name: date
+                label: Date
+                widget: datetime
+                format: "YYYY-MM-DD"
+                date_format: "YYYY-MM-DD"
+                time_format: false
+                picker_utc: true
+                required: false
+                hint: "Shows the year on cards and the month/year on the project page. Display order follows this list, not the date."
+              - name: featured
+                label: Featured (star badge)
+                widget: boolean
+                default: false
+                required: false
+              - name: tagline
+                label: Tagline
+                widget: string
+                hint: "One short sentence shown on the card and under the project title."
+              - name: cover
+                label: Cover image
+                widget: image
+                required: false
+                hint: "Shown on the card and at the top of the project page. Landscape 16:10 works best (around 1200×750)."
+              - name: cover_alt
+                label: Cover image description (alt text)
+                widget: string
+                required: false
+                hint: "Describe the image for screen readers and for when it can't load."
+              - name: tags
+                label: Tags
+                widget: list
+                required: false
+                hint: "Genres, tools, platforms. Type one and press Enter for the next."
+              - name: links
+                label: Links
+                label_singular: Link
+                widget: list
+                summary: "{{fields.label}} → {{fields.url}}"
+                collapsed: true
+                required: false
+                hint: "Where people can play, download or read more. The first link becomes the main button."
+                fields:
+                  - name: label
+                    label: Button label
+                    widget: string
+                    hint: "For example: Play on itch.io"
+                  - name: url
+                    label: URL
+                    widget: string
+                    pattern: ['^https?://.+', 'Must start with http:// or https://']
+              - name: trailer_url
+                label: Trailer (optional)
+                widget: string
+                required: false
+                hint: "Paste a YouTube or Vimeo link. It is embedded in a privacy-friendly player on the project page."
+              - name: description
+                label: Description
+                widget: markdown
+                required: false
+                hint: "Supports ## headings, **bold**, lists, links and images."
+              - name: gallery
+                label: Screenshots
+                label_singular: Screenshot
+                widget: list
+                summary: "{{fields.alt}}"
+                thumbnail: image
+                collapsed: true
+                required: false
+                hint: "Extra images shown in the gallery. Visitors can click them to zoom."
+                fields:
+                  - name: image
+                    label: Image
+                    widget: image
+                  - name: alt
+                    label: Image description (alt text)
+                    widget: string
+                    required: false
+                    hint: "What is happening in this screenshot?"
+
+  - name: settings
+    label: Site Settings
+    icon: settings
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: Site content
+        file: content/site.json
+        fields:
+          - name: site_title
+            label: Site / brand name
+            widget: string
+            hint: "Shown in the header, footer and browser tab."
+          - name: owner_name
+            label: Your name
+            widget: string
+          - name: role
+            label: Role / tagline under your name
+            widget: string
+          - name: location
+            label: Location
+            widget: string
+          - name: availability
+            label: Availability
+            widget: string
+            hint: "Shown next to a green status dot on your profile card."
+          - name: hero_heading
+            label: Home page headline
+            widget: string
+            hint: "The last two words get a pastel highlight."
+          - name: hero_intro
+            label: Home page intro
+            widget: text
+          - name: hero_primary_label
+            label: Hero button 1 label
+            widget: string
+          - name: hero_secondary_label
+            label: Hero button 2 label
+            widget: string
+          - name: hero_card_title
+            label: Hero card title bar text
+            widget: string
+            hint: "The retro window at the top of the home page, e.g. player_one.exe"
+          - name: hero_card_status
+            label: Hero card status text
+            widget: string
+          - name: ticker
+            label: Scrolling ticker
+            widget: list
+            hint: "Short phrases shown in the strip under the intro."
+          - name: work_eyebrow
+            label: Work section — small label
+            widget: string
+          - name: work_heading
+            label: Work section — heading
+            widget: string
+          - name: work_intro
+            label: Work section — intro text
+            widget: text
+          - name: about_eyebrow
+            label: About section — small label
+            widget: string
+          - name: about_heading
+            label: About section — heading
+            widget: string
+          - name: about_body
+            label: About section — text
+            widget: markdown
+          - name: skills
+            label: Skills / toolbox chips
+            widget: list
+          - name: contact_eyebrow
+            label: Contact section — small label
+            widget: string
+          - name: contact_heading
+            label: Contact section — heading
+            widget: string
+          - name: contact_text
+            label: Contact section — text
+            widget: text
+          - name: contact_button_label
+            label: Contact button label
+            widget: string
+          - name: email
+            label: Contact email
+            widget: string
+            pattern: ['^[^\s@]+@[^\s@]+\.[^\s@]+$', 'Enter a valid email address']
+          - name: links
+            label: Social / external links
+            label_singular: Link
+            widget: list
+            summary: "{{fields.label}} → {{fields.url}}"
+            collapsed: true
+            required: false
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: url
+                label: URL
+                widget: string
+                pattern: ['^https?://.+', 'Must start with http:// or https://']
+          - name: footer_text
+            label: Footer text
+            widget: string

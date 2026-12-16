@@ -1,0 +1,131 @@
+{
+  "projects": [
+    {
+      "slug": "starlight-tactics",
+      "title": "Starlight Tactics",
+      "type": "Game",
+      "status": "In development",
+      "date": "2026-06-01",
+      "featured": true,
+      "tagline": "A tiny turn-based tactics game about very brave, very round creatures.",
+      "cover": "assets/img/cover-starlight-tactics.svg",
+      "cover_alt": "Pixel art of two round slime creatures facing each other on a mint checkerboard under a pastel moon and stars.",
+      "tags": [
+        "Strategy",
+        "Turn-based",
+        "p5.js"
+      ],
+      "links": [
+        {
+          "label": "Play the prototype",
+          "url": "https://example.com/play/starlight-tactics"
+        },
+        {
+          "label": "Read the dev log",
+          "url": "https://example.com/devlog/starlight-tactics"
+        }
+      ],
+      "trailer_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "description": "**Starlight Tactics** is a small turn-based tactics game where you command a party of squishy creatures defending their moonlit garden. Every turn is a tiny puzzle: move, pick a skill, and try to out-think the other team before your energy runs out.\n\nI started it as a weekend sketch and it grew into a full little combat system with stats, traits and a whole lot of playtesting.\n\n## What I worked on\n\n- Turn order and energy systems\n- Creature stats, traits and skill sets\n- A pixel-art UI that fits on one screen\n- Balancing the first twelve encounters\n\n## Try it\n\nThe prototype runs in the browser and takes about ten minutes to play. Feedback is very welcome — especially if you find a combo that breaks everything.",
+      "gallery": [
+        {
+          "image": "assets/img/shot-starlight-battle.svg",
+          "alt": "In-game battle screen with two slime creatures, health bars and a dialogue box."
+        },
+        {
+          "image": "assets/img/cover-starlight-tactics.svg",
+          "alt": "Title scene with the two creatures facing off under a pastel moon."
+        }
+      ]
+    },
+    {
+      "slug": "pixel-garden",
+      "title": "Pixel Garden",
+      "type": "Game",
+      "status": "Released",
+      "date": "2026-03-14",
+      "featured": true,
+      "tagline": "A cozy little gardening toy that grows differently every time you open it.",
+      "cover": "assets/img/cover-pixel-garden.svg",
+      "cover_alt": "Pixel art of a pastel garden with a bright sun, rolling mint hills and four colourful flowers.",
+      "tags": [
+        "Cozy",
+        "Sandbox",
+        "Generative"
+      ],
+      "links": [
+        {
+          "label": "Play in your browser",
+          "url": "https://example.com/play/pixel-garden"
+        }
+      ],
+      "trailer_url": "",
+      "description": "Pixel Garden is a tiny sandbox about planting, waiting and watching things bloom. There is no score and no fail state — just a patch of soil, a handful of seeds and a different pastel palette every day.\n\nIt started as a generative art sketch: could a few rules make a garden feel alive? Adding growth stages, weather and a day/night cycle turned it into the thing I open whenever I need a five-minute break.\n\n## Highlights\n\n- Procedural flower colours and shapes\n- Day and night cycle with fireflies\n- Save-free: every visit is a fresh garden\n- Works with mouse, keyboard or touch",
+      "gallery": [
+        {
+          "image": "assets/img/shot-pixel-garden-night.svg",
+          "alt": "Pixel garden at night with glowing flowers, fireflies, a crescent moon and a starry periwinkle sky."
+        }
+      ]
+    },
+    {
+      "slug": "lo-fi-radio",
+      "title": "Lo-Fi Radio",
+      "type": "Project",
+      "status": "Released",
+      "date": "2025-11-08",
+      "featured": false,
+      "tagline": "A pastel music player for focus sessions, built around a few small, calm ideas.",
+      "cover": "assets/img/cover-lo-fi-radio.svg",
+      "cover_alt": "Pixel art of a lavender boombox cassette player with a pink tape window, surrounded by sound bars and music notes on a peach background.",
+      "tags": [
+        "Web app",
+        "Audio",
+        "UI design"
+      ],
+      "links": [
+        {
+          "label": "Open the player",
+          "url": "https://example.com/lofi-radio"
+        },
+        {
+          "label": "View the code",
+          "url": "https://github.com/Loasti"
+        }
+      ],
+      "trailer_url": "",
+      "description": "Lo-Fi Radio is a small browser music player I built for my own work sessions. It plays a handful of looping tracks, keeps a simple queue and stays out of the way.\n\nMy goal was a player that feels like a piece of furniture: warm colours, chunky pixel buttons, and a layout that fits in one window without hiding the controls behind menus.\n\n## Things I learned\n\n- Keeping audio state in sync with the UI\n- Designing a keyboard-friendly player\n- Making a tiny interface feel tactile\n- Shipping something small instead of over-building it",
+      "gallery": [
+        {
+          "image": "assets/img/shot-lofi-player.svg",
+          "alt": "Pastel music player interface mock-up with album art, track details, a progress bar and playback buttons."
+        }
+      ]
+    },
+    {
+      "slug": "comet-courier",
+      "title": "Comet Courier",
+      "type": "Game",
+      "status": "Prototype",
+      "date": "2025-08-22",
+      "featured": false,
+      "tagline": "An arcade delivery run across a very pastel solar system.",
+      "cover": "assets/img/cover-comet-courier.svg",
+      "cover_alt": "Pixel art of a pink ringed planet, a small rocket and a bright comet streaking across a blue and lavender sky.",
+      "tags": [
+        "Arcade",
+        "Prototype",
+        "Game jam"
+      ],
+      "links": [
+        {
+          "label": "Play the game jam build",
+          "url": "https://example.com/play/comet-courier"
+        }
+      ],
+      "trailer_url": "",
+      "description": "Comet Courier was made for a weekend game jam with the theme **\"deliver\"**. You pilot a tiny rocket, catch a comet's tail and steer packages between wonky little planets before the timer runs out.\n\nIt is still a prototype, but it already has the bits I care about: snappy controls, a one-more-run loop and a colour palette that looks like candy.\n\n## Status\n\nI'd love to come back to it and add more planets, a proper scoring mode and maybe a daily challenge. For now it's a compact jam game you can finish in one sitting.",
+      "gallery": []
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portfolio of Loasti — playful games, odd experiments and other good pixels.">
+  <meta name="theme-color" content="#fbf4ea">
+  <title>Loasti — Game developer &amp; creative coder</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body id="top" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <noscript>
+    <p class="noscript-banner">This portfolio loads its projects with JavaScript. Please enable JavaScript to see the work.</p>
+  </noscript>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" width="34" height="34" alt="">
+        <span class="brand-name" data-bind="site_title">Loasti</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link nav-link--cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ------------------------------------------------------------ Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="star" aria-hidden="true">✦</span>
+            <span data-bind="role">Game developer &amp; creative coder</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">Playful games, odd experiments &amp; good pixels.</h1>
+          <p class="hero-intro" data-bind="hero_intro">Hi, I'm Loasti — I design and build small games, interactive toys and the occasional useful tool. This is where I keep the things I'm proud of.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#work">
+              <span data-bind="hero_primary_label">See my work</span>
+              <span class="btn-icon btn-icon--arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn" href="#contact">
+              <span data-bind="hero_secondary_label">Get in touch</span>
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Portfolio at a glance">
+            <div class="stat">
+              <span class="stat-value" id="stat-games">0</span>
+              <span class="stat-label">Games</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="stat-projects">0</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">∞</span>
+              <span class="stat-label">Ideas brewing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="hero-deco hero-deco--star" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" stroke="#2a2440" stroke-width="1" d="M7 0h2v2h2v2h2v2h3v2h-3v2h-2v2h-2v2H7v-2H5v-2H3V8H0V6h3V4h2V2h2z"/>
+          </svg>
+          <svg class="hero-deco hero-deco--spark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" stroke="#2a2440" stroke-width="1" d="M7 0h2v2h2v2h2v2h3v2h-3v2h-2v2h-2v2H7v-2H5v-2H3V8H0V6h3V4h2V2h2z"/>
+          </svg>
+          <span class="hero-deco hero-deco--ring" aria-hidden="true"></span>
+          <span class="hero-pixel hero-pixel--a" aria-hidden="true"></span>
+          <span class="hero-pixel hero-pixel--b" aria-hidden="true"></span>
+
+          <div class="hero-card window">
+            <div class="window-bar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-title" data-bind="hero_card_title">player_one.exe</span>
+            </div>
+            <div class="hero-card-media">
+              <img src="assets/img/hero-arcade.svg" width="960" height="600" alt="Pixel art of a pastel handheld game console with a heart on its screen, surrounded by sparkles and floating hearts.">
+            </div>
+            <div class="hero-card-footer">
+              <span class="status-blink" data-bind="hero_card_status">Press start</span>
+              <span aria-hidden="true">1P · 2026</span>
+            </div>
+          </div>
+          <span class="hero-sticker" aria-hidden="true">✦ hi!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ Ticker -->
+    <div class="ticker" id="ticker" aria-hidden="true" hidden>
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
+    <!-- ------------------------------------------------------------ Work -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">
+              <span class="star" aria-hidden="true">✦</span>
+              <span data-bind="work_eyebrow">01 — Work</span>
+            </p>
+            <h2 class="section-title" id="work-title" data-bind="work_heading">Selected work</h2>
+          </div>
+          <p class="section-lead" data-bind="work_intro">Games and projects I've made. Click any card for screenshots, details and links to play or explore.</p>
+        </div>
+
+        <div class="work-toolbar" id="work-toolbar" hidden>
+          <div class="filters" role="group" aria-label="Filter work by type">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">0</span></button>
+            <button class="filter" type="button" data-filter="Game" aria-pressed="false">Games <span class="filter-count">0</span></button>
+            <button class="filter" type="button" data-filter="Project" aria-pressed="false">Projects <span class="filter-count">0</span></button>
+          </div>
+          <p class="toolbar-note" id="work-count" role="status" aria-live="polite"></p>
+        </div>
+
+        <p class="loading-note" id="work-loading">Loading work…</p>
+
+        <div class="window state-card" id="load-error" role="alert" hidden>
+          <p class="state-title">⚠ Could not load content</p>
+          <p id="load-error-text">Something went wrong while loading the portfolio content.</p>
+          <p>If you opened this file directly from disk, serve it through a local web server instead (for example the VS Code Live Server extension).</p>
+        </div>
+
+        <div class="window state-card" id="work-empty" hidden>
+          <p class="state-title">Nothing here yet</p>
+          <p>No projects match this filter right now. Try another category, or add projects in the admin panel.</p>
+        </div>
+
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="eyebrow">
+            <span class="star" aria-hidden="true">✦</span>
+            <span data-bind="about_eyebrow">02 — About</span>
+          </p>
+          <h2 class="section-title" id="about-title" data-bind="about_heading">About me</h2>
+          <div class="prose" id="about-body">
+            <p>I'm a game developer and creative coder who likes <strong>small ideas taken seriously</strong> — a one-button arcade game, a tool that solves one annoying problem, a weird little toy you open when you're bored.</p>
+            <p>Most of my work starts as a sketch and ends up as something you can play or poke at in your browser.</p>
+          </div>
+          <div class="skills" id="skills-block" hidden>
+            <p class="skills-label">Toolbox</p>
+            <ul class="chip-list" id="skill-list"></ul>
+          </div>
+        </div>
+
+        <aside class="id-card window" data-reveal aria-label="Profile card">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">profile.card</span>
+          </div>
+          <div class="id-body">
+            <div class="id-head">
+              <img class="id-avatar" src="favicon.svg" width="78" height="78" alt="">
+              <div>
+                <p class="id-name" data-bind="owner_name">Loasti</p>
+                <p class="id-role" data-bind="role">Game developer &amp; creative coder</p>
+              </div>
+            </div>
+            <dl class="id-rows">
+              <div class="id-row">
+                <dt>Location</dt>
+                <dd data-bind="location">Somewhere on the internet</dd>
+              </div>
+              <div class="id-row">
+                <dt>Status</dt>
+                <dd><span class="dot dot--released" aria-hidden="true"></span><span data-bind="availability">Open to collaborations</span></dd>
+              </div>
+              <div class="id-row">
+                <dt>Contact</dt>
+                <dd><a id="id-email" href="#contact">Say hello →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card" id="contact-card" data-reveal>
+          <div class="contact-copy">
+            <p class="eyebrow">
+              <span class="star" aria-hidden="true">✦</span>
+              <span data-bind="contact_eyebrow">03 — Contact</span>
+            </p>
+            <h2 class="contact-title" id="contact-title" data-bind="contact_heading">Let's make something.</h2>
+            <p class="contact-text" data-bind="contact_text">Have a game jam idea, a collaboration in mind, or just want to say hi? My inbox is open.</p>
+            <div class="contact-actions">
+              <a class="btn btn--butter" id="contact-email-btn" href="mailto:hello@example.com">
+                <span class="btn-icon" aria-hidden="true">✉</span>
+                <span data-bind="contact_button_label">Say hello</span>
+              </a>
+              <button class="btn btn--sm btn--ghost" id="copy-email" type="button">
+                <span class="btn-icon" aria-hidden="true">⧉</span>
+                <span id="copy-email-label">Copy email</span>
+              </button>
+            </div>
+          </div>
+          <div class="contact-side" id="social-block" hidden>
+            <p class="social-label">Find me online</p>
+            <ul class="social-list" id="social-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text" data-bind="footer_text">© 2026 Loasti. Made with pastel pixels and too much coffee.</p>
+      <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

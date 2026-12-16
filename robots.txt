@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Advisory only: the real protection for /admin/ is GitHub sign-in, not this file.
+Disallow: /Portfolio/admin/

@@ -1,33 +1,133 @@
-# 
+# Loasti — Portfolio
 
+A pastel, retro-styled portfolio for showcasing games and other projects. Each project gets its own page with screenshots, a trailer, a description and links out to where people can play or explore it.
 
-- `sketch.js` is your sketch.
-
-It also includes two extras. `.github/workflows/static.yml` tells GitHub to publish your sketch as a web page every time you push. `.agents/skills` teaches coding agents about p5.js 2.x and p5-phone (see the end of this page).
-
-## Use it
-
-
-
-The short version:
-
-1. Click **Use this template**, then **Create a new repository**. Keep it **Public**.
-2. In your new repository, open **Settings**, then **Pages**. Set **Source** to **GitHub Actions**.
-3. In VS Code, choose **Clone Git Repository**, then **Clone from GitHub**, and pick your new repository.
-4. Open `index.html` and click **Go Live** to see the sketch on your laptop.
-5. Change `sketch.js`. In Source Control, write a message, click **Commit**, then **Sync Changes**.
-6. Wait about a minute. Open this address on your phone:
+The site is plain HTML, CSS and JavaScript with **no build step**, so it deploys straight to GitHub Pages:
 
 ```
-https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+https://loasti.github.io/Portfolio/
 ```
 
+Content lives in two JSON files (`content/site.json` and `content/projects.json`) that you edit in the browser through a WordPress-style admin panel at `/admin/`:
+
+```
+https://loasti.github.io/Portfolio/admin/
+```
+
+The admin panel uses [Sveltia CMS](https://sveltiacms.app/) (a modern, open-source, Git-based CMS). Sign-in uses a GitHub access token scoped to this repository, and **only someone holding a valid token with write access can edit anything**. There is nothing to deploy or host.
+
+---
+
+## Editing the site
+
+### Signing in (nothing to deploy)
+
+Sign-in uses a **fine-grained GitHub access token** limited to `Loasti/Portfolio`. You only need to do this once per browser.
+
+1. Open <https://loasti.github.io/Portfolio/admin/> and click **Sign In Using Access Token**.
+   - Do this after the latest changes are pushed and deployed.
+2. The prompt includes a link to GitHub's "New fine-grained personal access token" page. It pre-fills the token name and **Contents: Read and write**. On GitHub, also set:
+   - **Repository access:** Only select repositories → `Loasti/Portfolio`
+   - **Expiration:** your choice (for example 90 days or a year; you'll simply create a new token when it expires)
+   - (Metadata: Read-only is added automatically.)
+3. Click **Generate token**, copy it, paste it into the prompt and click **Sign In**.
+
+The token is kept in that browser's local storage, so you stay signed in on that device until you sign out or clear site data. On another browser or computer, create a separate token (or paste the same one) the same way.
+
+- **Revoking access:** delete the token at GitHub → Settings → Developer settings → Fine-grained personal access tokens, or click sign out in the CMS. Anyone without a valid token for this repository can't read or change anything through the admin.
+- **Prefer one-click "Sign in with GitHub" later?** That needs an OAuth helper (Cloudflare Worker + GitHub App) as described in the [Sveltia GitHub backend docs](https://sveltiacms.app/docs/backends/github). It's optional — the site works exactly the same either way.
+
+### Everyday editing
+
+Once signed in you'll see two sections:
+
+- **Projects** — add, edit, delete and drag-to-reorder projects in `content/projects.json`.
+  - **Slug** is the project's web address (`project.html?slug=your-slug`); use lowercase letters, numbers and hyphens and keep it unique.
+  - **Cover image** appears on the home page card and at the top of the project page (landscape 16:10, around 1200×750, works best).
+  - **Links** — the first link becomes the main button on the project page. Links open in a new tab.
+  - **Trailer** — paste a YouTube or Vimeo URL; it's embedded with a privacy-friendly player. Other sites are ignored.
+  - **Screenshots** — extra gallery images that visitors can click to zoom. Add a short description (alt text) for each.
+  - **Description** — simple Markdown: `## Headings`, `**bold**`, `*italic*`, lists, `[links](https://…)`, `> quotes`, fenced code blocks and images.
+  - The order in the list is the order on the site. "Featured" adds a ★ badge.
+- **Site Settings** — everything else in `content/site.json`: your name, role, hero text, ticker phrases, about text, skills, contact email, social links and footer.
+
+Click **Save**, and the CMS commits the change to `main`. GitHub Pages redeploys automatically — refresh the live site after about a minute. Uploaded images are converted to WebP, resized to at most 2000px, saved under `assets/uploads/` and referenced automatically. Image uploads are limited to 5 MB each.
+
+> **Note:** Sveltia's in-editor preview is turned off because this site doesn't use a framework preview. Save, wait for the deploy, and check the live page.
+
+### How the access control works
+
+- `/admin/` is a public static page — anyone can load the login screen, but **nothing can be read or changed without a valid GitHub token**.
+- The token is a fine-grained GitHub personal access token scoped to **only `Loasti/Portfolio`** with **Contents: Read and write**. GitHub rejects it for every other repository and for any account that doesn't have write access to this one. There are no secrets stored in this repository.
+- If you give someone else a token, they can edit — so only create tokens for yourself, set an expiration you're comfortable with, and revoke a token on GitHub if a device is lost or shared. On a shared computer, sign out of the CMS when you're done (or use a private window).
+- The Sveltia CMS script is pinned to an exact version and protected with a subresource integrity hash in `admin/index.html`. Only token sign-in is enabled in `admin/config.yml` (`auth_methods: [token]`), so the admin never talks to a third-party OAuth service.
+- The public pages send a strict Content Security Policy, build all DOM from untrusted text safely, sanitise Markdown links and only embed YouTube/Vimeo players.
+- `robots.txt` asks search engines to skip `/admin/`, but that is only a courtesy — the real protection is the token check on every GitHub API request.
+
+If you ever want to lock everything down completely, remove the `admin/` folder from the repo and edit the JSON files directly.
+
+---
+
+## Previewing locally
+
+The site loads its content with `fetch`, so it needs a local web server — double-clicking `index.html` won't work.
+
+- **VS Code:** install the recommended **Live Server** extension and click **Go Live**.
+- **Any other static server:** serve the repository root and open `http://localhost:<port>/`.
+
+With Live Server the site works at the root (`http://localhost:5500/`), which is fine — all links and content paths are relative.
+
+To preview the admin locally, Sveltia has a local-repository mode, but for this project it's usually easiest to edit on the deployed site or edit `content/*.json` directly.
+
+## Publishing
+
+`.github/workflows/static.yml` publishes the whole repository to GitHub Pages on every push to `main`. Keep the repository **public** on the free GitHub plan, and keep **Settings → Pages → Source** set to **GitHub Actions**.
+
+If you rename the repository or add a custom domain, update:
+
+- `admin/config.yml` → `repo`, `site_url`, `display_url`
+- `404.html` → the `<base href="/Portfolio/">` element
+- `robots.txt` → the `Disallow` path (optional)
+
+## Project structure
+
+```
+index.html               Home page: hero, work grid with filters, about, contact
+project.html             Project page: project.html?slug=<slug>
+404.html                 Friendly "page not found" page (redirects home)
+favicon.svg              Pixel sparkle icon
+robots.txt               Asks crawlers to skip /admin/
+content/
+  site.json              General site text (edited via Site Settings)
+  projects.json          The projects list (edited via Projects)
+admin/
+  index.html             Sveltia CMS shell (loads the pinned script from unpkg)
+  config.yml             CMS configuration: collections, fields, media folder
+assets/
+  css/styles.css         All styling; palette lives in the CSS variables at the top
+  js/app.js              Loads content, renders pages, Markdown, filters, lightbox
+  img/                   Pastel pixel-art covers and screenshots for the samples
+  uploads/               Images uploaded through the admin panel land here
+ReferenceImages/         Your original reference art (untouched)
+.agents/skills/          Coding-agent notes from the original template (kept)
+.github/workflows/       GitHub Pages deployment
+```
+
+## Changing the look
+
+- **Colours and fonts:** edit the CSS variables at the top of `assets/css/styles.css` (`--paper`, `--ink`, `--lavender`, `--mint`, `--peach`, `--butter`, `--rose`, `--sky`).
+- **Sample artwork:** the covers in `assets/img/` are SVGs made for the sample projects — replace them with your own uploads via the CMS.
+- **Sample content:** everything in `content/*.json` is placeholder text (including the `example.com` links, the `hello@example.com` email and the sample trailer) — swap it for your real work.
+
+## The sample projects
+
+The four starter entries (Starlight Tactics, Pixel Garden, Lo-Fi Radio, Comet Courier) exist to show off the layout: games and projects, featured badges, links, Markdown descriptions, a YouTube trailer and screenshot galleries. Delete or edit them in the admin panel.
 
 ## Skills for your coding agent
 
-The `.agents/skills` folder holds two skills. A skill is a set of notes a coding agent reads when it needs them. OpenCode and the Chat in VS Code both look in this folder.
+The `.agents/skills` folder still holds the two skills from the original template:
 
 - `p5-phone` explains how p5-phone reaches the phone's sensors and asks for permissions.
 - `p5js-2x` keeps the agent writing p5.js 2.x code, not the older 1.x code most models learned from.
 
-They come from the [p5-phone repository](https://github.com/npuckett/p5-phone). Leave them as they are for now. You can add your own skills next to them later.
+They come from the [p5-phone repository](https://github.com/npuckett/p5-phone). They're not needed by this site, and you can delete them if you no longer want them.

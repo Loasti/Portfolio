@@ -1,0 +1,56 @@
+{
+  "site_title": "Loasti",
+  "owner_name": "Loasti",
+  "role": "Game developer & creative coder",
+  "location": "Somewhere on the internet",
+  "availability": "Open to collaborations",
+  "hero_heading": "Playful games, odd experiments & good pixels.",
+  "hero_intro": "Hi, I'm Loasti — I design and build small games, interactive toys and the occasional useful tool. This is where I keep the things I'm proud of.",
+  "hero_primary_label": "See my work",
+  "hero_secondary_label": "Get in touch",
+  "hero_card_title": "player_one.exe",
+  "hero_card_status": "Press start",
+  "ticker": [
+    "Game design",
+    "Creative coding",
+    "Pixel art",
+    "Playable experiments",
+    "Prototypes",
+    "Good vibes"
+  ],
+  "work_eyebrow": "01 — Work",
+  "work_heading": "Selected work",
+  "work_intro": "Games and projects I've made. Click any card for screenshots, details and links to play or explore.",
+  "about_eyebrow": "02 — About",
+  "about_heading": "About me",
+  "about_body": "I'm a game developer and creative coder who likes **small ideas taken seriously** — a one-button arcade game, a tool that solves one annoying problem, a weird little toy you open when you're bored.\n\nMost of my work starts as a sketch and ends up as something you can play or poke at in your browser. When I'm not making things, I'm probably playing something cozy or collecting far too many unfinished ideas.",
+  "skills": [
+    "Game design",
+    "p5.js",
+    "JavaScript",
+    "Pixel art",
+    "Prototyping",
+    "Playtesting",
+    "UI design"
+  ],
+  "contact_eyebrow": "03 — Contact",
+  "contact_heading": "Let's make something.",
+  "contact_text": "Have a game jam idea, a collaboration in mind, or just want to say hi? My inbox is open.",
+  "contact_button_label": "Say hello",
+  "email": "hello@example.com",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Loasti"
+    },
+    {
+      "label": "itch.io",
+      "url": "https://example.com/itch"
+    },
+    {
+      "label": "Bluesky",
+      "url": "https://example.com/bluesky"
+    }
+  ],
+  "footer_text": "© 2026 Loasti. Made with pastel pixels and too much coffee."
+}
