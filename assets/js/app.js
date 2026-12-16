@@ -742,70 +742,65 @@
     if (projectsNode) projectsNode.textContent = String(others);
   }
 
-  /* -------------------------------------------------------------- 3D scroll depth */
+  /* -------------------------------------------------------------- vertical scroll parallax
+     Pure up/down motion: foreground elements slide vertically a little faster
+     than the page as you scroll. No rotation, tilt, zoom or sideways movement. */
 
   const DEPTH_CELL_SELECTOR = '.filter, .tag, .chip, .social-link, .id-row, .side-row';
+  const DEPTH_OFFSCREEN_MARGIN = 200;
+
+  /** Untransformed document Y of an element's vertical centre (ignores CSS transforms). */
+  function layoutCenterY(node) {
+    let top = 0;
+    let current = node;
+    while (current) {
+      top += current.offsetTop;
+      current = current.offsetParent;
+    }
+    return top + node.offsetHeight / 2;
+  }
 
   function initDepth(cards) {
     const heroVisual = $('.hero-visual');
-    const cardItems = Array.from(cards || [])
-      .map((card) => ({ card, img: $('.card-media img', card) }))
-      .filter((item) => item.card && item.card.isConnected);
-    const cellItems = $$(DEPTH_CELL_SELECTOR);
-    if (!heroVisual && !cardItems.length && !cellItems.length) return;
+    const heroCard = heroVisual ? $('.hero-card', heroVisual) : null;
+    const items = [];
+
+    const addItem = (node, max, img) => {
+      if (node) items.push({ node, max, img: img || null });
+    };
+
+    // Project cards (cover images slide at their own rate inside the frame)
+    Array.from(cards || []).forEach((card) => {
+      if (card) addItem(card, 15, $('.card-media img', card));
+    });
+
+    // Larger blocks beside the copy on the home page
+    addItem($('.id-card'), 22);
+    addItem($('.contact-card'), 26);
+
+    // Smaller cells: filter pills, tag chips, skill chips, social tiles and rows
+    $$(DEPTH_CELL_SELECTOR).forEach((node) => {
+      let max = 8;
+      if (node.classList.contains('social-link') || node.classList.contains('chip')) max = 10;
+      else if (node.classList.contains('tag')) max = 5;
+      else if (node.classList.contains('id-row') || node.classList.contains('side-row')) max = 4;
+      addItem(node, max);
+    });
+
+    if (!heroVisual && !items.length) return;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     let frame = 0;
 
-    // Soft 3D tilt toward the pointer (mouse/pen only, never with reduced motion).
-    const bindPointerTilt = (node, maxTilt) => {
-      if (node.dataset.tiltBound === 'true') return;
-      node.dataset.tiltBound = 'true';
-      node.addEventListener('pointermove', (event) => {
-        if (motionQuery.matches || !hoverQuery.matches || event.pointerType === 'touch') return;
-        const rect = node.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const mx = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
-        const my = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
-        node.style.setProperty('--rx-pointer', `${(my * maxTilt).toFixed(2)}deg`);
-        node.style.setProperty('--ry-pointer', `${(-mx * maxTilt).toFixed(2)}deg`);
-      });
-      const release = () => {
-        node.style.removeProperty('--rx-pointer');
-        node.style.removeProperty('--ry-pointer');
-      };
-      node.addEventListener('pointerleave', release);
-      node.addEventListener('pointercancel', release);
-    };
-
-    cardItems.forEach(({ card }) => bindPointerTilt(card, 6));
-    cellItems.forEach((cell) => bindPointerTilt(cell, 4));
-
-    const resetCard = ({ card, img }) => {
-      card.style.removeProperty('--rx-scroll');
-      card.style.removeProperty('--ry-scroll');
-      card.style.removeProperty('--pop');
-      if (img) img.style.removeProperty('--img-shift');
-    };
-
-    const resetCell = (cell) => {
-      cell.style.removeProperty('--rx-scroll');
-      cell.style.removeProperty('--ry-scroll');
-      cell.style.removeProperty('--pop');
-    };
-
     const clear = () => {
-      if (heroVisual) heroVisual.style.removeProperty('--hero-scroll');
-      cardItems.forEach((item) => {
-        resetCard(item);
-        item.card.style.removeProperty('--rx-pointer');
-        item.card.style.removeProperty('--ry-pointer');
-      });
-      cellItems.forEach((cell) => {
-        resetCell(cell);
-        cell.style.removeProperty('--rx-pointer');
-        cell.style.removeProperty('--ry-pointer');
+      if (heroVisual) {
+        heroVisual.style.removeProperty('--hero-scroll');
+        heroVisual.style.removeProperty('--hero-shift');
+        heroVisual.style.removeProperty('--hero-img-shift');
+      }
+      items.forEach((item) => {
+        item.node.style.removeProperty('--shift-y');
+        if (item.img) item.img.style.removeProperty('--img-shift');
       });
     };
 
@@ -817,50 +812,52 @@
       }
 
       const viewport = window.innerHeight || 1;
-      const viewWidth = window.innerWidth || 1;
       const center = viewport / 2;
+      const scrollY = window.scrollY || 0;
 
-      // Hero decorations drift at different rates during the first screen of scroll.
+      // Read layout positions first (offsetTop-based so transforms never feed back).
+      const geoFor = (node) => {
+        if (!node || !node.isConnected || node.hidden || !node.getClientRects().length) return null;
+        const height = node.offsetHeight;
+        if (!height) return null;
+        const top = layoutCenterY(node) - height / 2 - scrollY;
+        return { top, height, offscreen: top > viewport + DEPTH_OFFSCREEN_MARGIN || top + height < -DEPTH_OFFSCREEN_MARGIN };
+      };
+      const heroGeo = geoFor(heroCard);
+      const reads = items.map((item) => geoFor(item.node));
+
+      // Hero: pastel decorations keep their drift, the player window slides
+      // vertically, and an uploaded hero image slides inside its frame.
       if (heroVisual) {
-        const progress = Math.min(1, Math.max(0, window.scrollY / viewport));
+        const progress = clamp(scrollY / viewport, 0, 1);
         heroVisual.style.setProperty('--hero-scroll', progress.toFixed(3));
+        if (heroGeo && !heroGeo.offscreen) {
+          const offset = clamp(
+            (heroGeo.top + heroGeo.height / 2 - center) / (viewport / 2 + heroGeo.height / 2),
+            -1,
+            1
+          );
+          heroVisual.style.setProperty('--hero-shift', `${(offset * 26).toFixed(2)}px`);
+          heroVisual.style.setProperty('--hero-img-shift', `${(-offset * 6).toFixed(2)}px`);
+        } else {
+          heroVisual.style.removeProperty('--hero-shift');
+          heroVisual.style.removeProperty('--hero-img-shift');
+        }
       }
 
-      // Project cards: pivot in 3D as they pass through the screen and pop
-      // toward the viewer near the middle (translateZ + scale + deeper shadow).
-      cardItems.forEach((item) => {
-        const { card, img } = item;
-        if (card.hidden || !card.isConnected) return;
-        const rect = card.getBoundingClientRect();
-        if (rect.bottom < -140 || rect.top > viewport + 140) {
-          resetCard(item);
+      // +1 = element centre below the middle of the screen, -1 = above it.
+      // A positive shift pushes an element down as it approaches and lifts it
+      // faster than the page as it passes, so nearer layers move quicker.
+      items.forEach((item, index) => {
+        const geo = reads[index];
+        if (!geo || geo.offscreen) {
+          item.node.style.removeProperty('--shift-y');
+          if (item.img) item.img.style.removeProperty('--img-shift');
           return;
         }
-        // +1 below the middle of the screen, -1 above it.
-        const offsetY = clamp((rect.top + rect.height / 2 - center) / (viewport * 0.62), -1, 1);
-        const offsetX = clamp((rect.left + rect.width / 2 - viewWidth / 2) / (viewWidth / 2), -1, 1);
-        const pop = Math.pow(1 - Math.abs(offsetY), 1.5);
-        card.style.setProperty('--rx-scroll', `${(offsetY * 10).toFixed(2)}deg`);
-        card.style.setProperty('--ry-scroll', `${(offsetX * 4).toFixed(2)}deg`);
-        card.style.setProperty('--pop', pop.toFixed(3));
-        if (img) img.style.setProperty('--img-shift', `${(-offsetY * 8).toFixed(2)}px`);
-      });
-
-      // Smaller cells (filter pills, tag chips, skill chips, link tiles, rows)
-      // get a lighter version of the same depth effect.
-      cellItems.forEach((cell) => {
-        if (!cell.isConnected || cell.hidden || !cell.getClientRects().length) return;
-        const rect = cell.getBoundingClientRect();
-        if (rect.bottom < -40 || rect.top > viewport + 40) {
-          resetCell(cell);
-          return;
-        }
-        const offsetY = clamp((rect.top + rect.height / 2 - center) / (viewport * 0.62), -1, 1);
-        const offsetX = clamp((rect.left + rect.width / 2 - viewWidth / 2) / (viewWidth / 2), -1, 1);
-        const pop = Math.pow(1 - Math.abs(offsetY), 1.8);
-        cell.style.setProperty('--rx-scroll', `${(offsetY * 5).toFixed(2)}deg`);
-        cell.style.setProperty('--ry-scroll', `${(offsetX * 2.5).toFixed(2)}deg`);
-        cell.style.setProperty('--pop', pop.toFixed(3));
+        const offset = clamp((geo.top + geo.height / 2 - center) / (viewport / 2 + geo.height / 2), -1, 1);
+        item.node.style.setProperty('--shift-y', `${(offset * item.max).toFixed(2)}px`);
+        if (item.img) item.img.style.setProperty('--img-shift', `${(-offset * 8).toFixed(2)}px`);
       });
     };
 
@@ -1156,7 +1153,7 @@
     const view = $('#project-view');
     if (view) view.hidden = false;
 
-    // Lighter 3D depth for the cells on this page (chips, detail rows).
+    // Vertical parallax for the cells on this page (chips, detail rows).
     initDepth([]);
   }
 
