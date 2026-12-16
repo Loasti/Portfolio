@@ -1,43 +1,42 @@
 {
   "site_title": "Loasti",
-  "owner_name": "Loasti",
-  "role": "Game developer & creative coder",
-  "location": "Somewhere on the internet",
-  "availability": "Open to collaborations",
-  "hero_heading": "Playful games, odd experiments & good pixels.",
-  "hero_intro": "Hi, I'm Loasti — I design and build small games, interactive toys and the occasional useful tool. This is where I keep the things I'm proud of.",
+  "owner_name": "Cole Shaffer",
+  "role": "Game developer & Artist",
+  "location": "Toronto, ON Canada",
+  "availability": "Reach out!",
+  "hero_heading": "Games games games",
+  "hero_intro": "Hi, I'm Cole, or Loasti. I design games, software, models, or whatever I feel like making. This is where I'll continue to upload what Im making.",
   "hero_primary_label": "See my work",
   "hero_secondary_label": "Get in touch",
   "hero_card_title": "player_one.exe",
   "hero_card_status": "Press start",
   "ticker": [
     "Game design",
-    "Creative coding",
+    "Coding",
     "Pixel art",
-    "Playable experiments",
-    "Prototypes",
-    "Good vibes"
+    "3D Models",
+    "Prototypes"
   ],
   "work_eyebrow": "01 — Work",
   "work_heading": "Selected work",
-  "work_intro": "Games and projects I've made. Click any card for screenshots, details and links to play or explore.",
+  "work_intro": "Games and projects I've made. Click any card for more info and a link to the project if applicable.",
   "about_eyebrow": "02 — About",
   "about_heading": "About me",
-  "about_body": "I'm a game developer and creative coder who likes **small ideas taken seriously** — a one-button arcade game, a tool that solves one annoying problem, a weird little toy you open when you're bored.\n\nMost of my work starts as a sketch and ends up as something you can play or poke at in your browser. When I'm not making things, I'm probably playing something cozy or collecting far too many unfinished ideas.",
+  "about_body": "I'm a game developer and small artist who wants to follow his dream.\n\nI've always loved making and playing games, so I hope I can bring you the same enjoyment.",
   "skills": [
     "Game design",
+    "3d Modeling",
     "p5.js",
     "JavaScript",
-    "Pixel art",
+    "Pixel art/animation",
     "Prototyping",
-    "Playtesting",
-    "UI design"
+    "Playtesting"
   ],
   "contact_eyebrow": "03 — Contact",
-  "contact_heading": "Let's make something.",
+  "contact_heading": "Reach out!",
   "contact_text": "Have a game jam idea, a collaboration in mind, or just want to say hi? My inbox is open.",
   "contact_button_label": "Say hello",
-  "email": "hello@example.com",
+  "email": "loastimail@gmail.com",
   "links": [
     {
       "label": "GitHub",
@@ -45,12 +44,8 @@
     },
     {
       "label": "itch.io",
-      "url": "https://example.com/itch"
-    },
-    {
-      "label": "Bluesky",
-      "url": "https://example.com/bluesky"
+      "url": "https://loasti.itch.io"
     }
   ],
-  "footer_text": "© 2026 Loasti. Made with pastel pixels and too much coffee."
+  "footer_text": "© 2026 Loasti."
 }
