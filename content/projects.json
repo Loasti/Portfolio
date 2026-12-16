@@ -8,7 +8,7 @@
       "date": "2026-12-10",
       "featured": true,
       "tagline": "A needs management game. Take care of your \"Smileys\" and don't let their needs get too low...",
-      "cover": "assets/img/cover-starlight-tactics.svg",
+      "cover": "/assets/uploads/image_2026-12-16_163418528.webp",
       "cover_alt": "Pixel art of two round slime creatures facing each other on a mint checkerboard under a pastel moon and stars.",
       "tags": [
         "Resource Management",
@@ -35,32 +35,40 @@
       ]
     },
     {
-      "title": "Pixel Garden",
-      "slug": "pixel-garden",
+      "title": "Otto",
+      "slug": "otto",
       "type": "Game",
-      "status": "Released",
-      "date": "2026-03-14",
+      "status": "In development",
+      "date": "2026-12-08",
       "featured": true,
-      "tagline": "A cozy little gardening toy that grows differently every time you open it.",
-      "cover": "assets/img/cover-pixel-garden.svg",
+      "tagline": "A multiplayer colony and evolution simulator",
+      "cover": "/assets/uploads/image_2026-12-16_163322290.webp",
       "cover_alt": "Pixel art of a pastel garden with a bright sun, rolling mint hills and four colourful flowers.",
       "tags": [
-        "Cozy",
-        "Sandbox",
-        "Generative"
+        "Multiplayer",
+        "Colony Sim",
+        "Evolution Sim"
       ],
       "links": [
         {
           "label": "Play in your browser",
-          "url": "https://example.com/play/pixel-garden"
+          "url": "https://loasti.github.io/Atelier1Phone/?shareHost=https%3A%2F%2Fp5-phone-share.npuckett.workers.dev&room=a1-orbit&app=my-project"
         }
       ],
       "trailer_url": "",
-      "description": "Pixel Garden is a tiny sandbox about planting, waiting and watching things bloom. There is no score and no fail state — just a patch of soil, a handful of seeds and a different pastel palette every day.\n\nIt started as a generative art sketch: could a few rules make a garden feel alive? Adding growth stages, weather and a day/night cycle turned it into the thing I open whenever I need a five-minute break.\n\n## Highlights\n\n- Procedural flower colours and shapes\n- Day and night cycle with fireflies\n- Save-free: every visit is a fresh garden\n- Works with mouse, keyboard or touch",
+      "description": "Otto is a multiplayer colony sim in which you create an \"Otto\" place them into a field, and watch them fight, mutate, run, and kill other Ottos.\n\nRecommended to be played in landscape mode if on mobile.",
       "gallery": [
         {
-          "image": "assets/img/shot-pixel-garden-night.svg",
-          "alt": "Pixel garden at night with glowing flowers, fireflies, a crescent moon and a starry periwinkle sky."
+          "image": "/assets/uploads/image_2026-12-16_163823476.webp",
+          "alt": "Home Screen"
+        },
+        {
+          "image": "/assets/uploads/image_2026-12-16_163850471.webp",
+          "alt": "Otto Character Creator"
+        },
+        {
+          "image": "/assets/uploads/otto_coleshaffer_5.webp",
+          "alt": "Gameplay Screenshot"
         }
       ]
     },
