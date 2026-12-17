@@ -590,15 +590,63 @@
       ticker.hidden = true;
       return;
     }
-    for (let sequenceIndex = 0; sequenceIndex < 2; sequenceIndex += 1) {
+
+    const buildSequence = (repeats, decorative) => {
       const sequence = el('span', 'ticker-seq');
-      if (sequenceIndex === 1) sequence.setAttribute('aria-hidden', 'true');
-      items.forEach((item) => {
-        sequence.append(el('span', 'ticker-item', item), el('span', 'ticker-star', '✦'));
-      });
-      track.append(sequence);
-    }
+      if (decorative) sequence.setAttribute('aria-hidden', 'true');
+      for (let repeat = 0; repeat < repeats; repeat += 1) {
+        items.forEach((item) => {
+          sequence.append(el('span', 'ticker-item', item), el('span', 'ticker-star', '✦'));
+        });
+      }
+      return sequence;
+    };
+
+    // Natural width of one pass of the items. Measured off-screen with
+    // nowrap so the reduced-motion wrapped layout can't skew the result.
+    const measurePassWidth = () => {
+      const probe = buildSequence(1, true);
+      probe.style.cssText =
+        'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;flex-wrap:nowrap;white-space:nowrap;width:max-content;';
+      ticker.append(probe);
+      const width = probe.getBoundingClientRect().width;
+      probe.remove();
+      return width;
+    };
+
+    let repeats = 0;
+    const layout = () => {
+      if (!track.isConnected || ticker.hidden) return;
+      const passWidth = measurePassWidth();
+      if (!passWidth) return;
+      const viewportWidth = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+      // Each half of the track must be at least one full screen wide (plus one
+      // extra pass as a buffer) so text always fills the banner while looping.
+      const needed = Math.max(1, Math.ceil((viewportWidth + passWidth) / passWidth));
+      if (needed !== repeats || track.children.length !== 2) {
+        repeats = needed;
+        track.textContent = '';
+        track.append(buildSequence(repeats, false), buildSequence(repeats, true));
+      }
+      // Keep the scroll speed steady (~26px per second) however many copies fill the strip.
+      const duration = Math.max(24, (repeats * passWidth) / 26);
+      track.style.animationDuration = `${duration.toFixed(1)}s`;
+    };
+
     ticker.hidden = false;
+    layout();
+
+    let resizeFrame = 0;
+    window.addEventListener('resize', () => {
+      if (resizeFrame) return;
+      resizeFrame = window.requestAnimationFrame(() => {
+        resizeFrame = 0;
+        layout();
+      });
+    });
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(() => layout());
+    }
   }
 
   /* -------------------------------------------------------------- states */
