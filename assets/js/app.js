@@ -482,7 +482,7 @@
     const role = str(data.role).trim();
     const ownerName = str(data.owner_name).trim() || siteTitle;
 
-    document.title = role ? `${siteTitle} — ${role}` : siteTitle;
+    document.title = 'Portfolio';
     setMeta('description', str(data.hero_intro).trim() || `Portfolio of ${siteTitle}.`);
 
     // simple text bindings (textContent keeps CMS text safe)
@@ -1132,7 +1132,7 @@
   }
 
   function renderProject(project, projects, info) {
-    document.title = `${project.title} — ${info.siteTitle}`;
+    document.title = `${project.title} — Portfolio`;
     setMeta('description', project.tagline || `${project.title} — ${project.type}`);
 
     // pills
@@ -1312,7 +1312,7 @@
     if (!project) {
       const missing = $('#project-missing');
       if (missing) missing.hidden = false;
-      document.title = `Project not found — ${info.siteTitle}`;
+      document.title = 'Project not found — Portfolio';
       return;
     }
 
